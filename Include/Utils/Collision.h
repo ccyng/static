@@ -1,5 +1,5 @@
 /*
- *	Copyright 2026-2027 static - mocha
+ *	Copyright 2026-2027 static - cy
  *
  *	Use of this source code without explicit permission from owner is strictly prohibited.
  */

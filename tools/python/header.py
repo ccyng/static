@@ -3,7 +3,7 @@
 from pathlib import Path
 
 HEADER = """/*
- *\tCopyright 2026-2027 static - mocha
+ *\tCopyright 2026-2027 static - cy
  *
  *\tUse of this source code without explicit permission from owner is strictly prohibited.
  */
@@ -34,7 +34,7 @@ for file in ROOT.rglob("*"):
 
     text = file.read_text(encoding="utf-8", errors="ignore")
 
-    if "Copyright 2026-2027 static - mocha" in text:
+    if "Copyright 2026-2027 static - cy" in text:
         skipped += 1
         continue
 
