@@ -2,10 +2,12 @@
 
 A CPP game engine of sorts.
 
-### Requirements
+### Libraries Used
 
 #### miniaudio 
 > (By mackron & the miniaudio contributers)
+
+License: Public Domain
 
 It can be found [here](https://github.com/mackron/miniaudio)
 
