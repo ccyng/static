@@ -5,6 +5,7 @@
  */
 
 #include "EventHandler.h"
+#include "Render/Renderer.h"
 
 #include <GLFW/glfw3.h>
 
@@ -20,9 +21,11 @@ namespace Base
 		}
 	}
 
-	void EventHandler::Init(GLFWwindow* window)
+	void EventHandler::Init(GLFWwindow* window, int contentWidth, int contentHeight)
 	{
 		m_Window = window;
+		m_ContentWidth = contentWidth;
+		m_ContentHeight = contentHeight;
 		glfwSetScrollCallback(window, ScrollCallback);
 	}
 
@@ -48,8 +51,17 @@ namespace Base
 		double x = 0.0;
 		double y = 0.0;
 		glfwGetCursorPos(m_Window, &x, &y);
-		m_MouseX = static_cast<float>(x);
-		m_MouseY = static_cast<float>(y);
+		int windowWidth = 0;
+		int windowHeight = 0;
+		glfwGetWindowSize(m_Window, &windowWidth, &windowHeight);
+
+		Render::Viewport viewport = Render::FitViewport(windowWidth, windowHeight, m_ContentWidth, m_ContentHeight);
+
+		if (viewport.width > 0 && viewport.height > 0)
+		{
+			m_MouseX = static_cast<float>(x - viewport.x) * static_cast<float>(m_ContentWidth) / static_cast<float>(viewport.width);
+			m_MouseY = static_cast<float>(y - viewport.y) * static_cast<float>(m_ContentHeight) / static_cast<float>(viewport.height);
+		}
 	}
 
 	bool EventHandler::IsKeyDown(int key) const

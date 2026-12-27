@@ -66,11 +66,6 @@ void main()
 		Shutdown();
 	}
 
-	void Renderer::FramebufferSizeCallback(GLFWwindow* window, int width, int height)
-	{
-		glViewport(0, 0, width, height);
-	}
-
 	bool Renderer::Init(int width, int height, std::string_view title)
 	{
 		if (glfwInit() == GLFW_FALSE)
@@ -95,8 +90,6 @@ void main()
 		m_Width = width;
 		m_Height = height;
 
-		glfwSetWindowUserPointer(m_Window, this);
-		glfwSetFramebufferSizeCallback(m_Window, FramebufferSizeCallback);
 		glfwMakeContextCurrent(m_Window);
 		glfwSwapInterval(1);
 
@@ -205,6 +198,18 @@ void main()
 
 	void Renderer::BeginFrame(const Color& clearColor, float cameraX, float cameraY, float cameraZoom)
 	{
+		int framebufferWidth = 0;
+		int framebufferHeight = 0;
+		glfwGetFramebufferSize(m_Window, &framebufferWidth, &framebufferHeight);
+		Viewport viewport = FitViewport(framebufferWidth, framebufferHeight, m_Width, m_Height);
+
+		glDisable(GL_SCISSOR_TEST);
+		glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+		glClear(GL_COLOR_BUFFER_BIT);
+
+		glViewport(viewport.x, viewport.y, viewport.width, viewport.height);
+		glScissor(viewport.x, viewport.y, viewport.width, viewport.height);
+		glEnable(GL_SCISSOR_TEST);
 		glClearColor(clearColor.r, clearColor.g, clearColor.b, clearColor.a);
 		glClear(GL_COLOR_BUFFER_BIT);
 

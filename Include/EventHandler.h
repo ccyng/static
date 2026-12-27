@@ -17,7 +17,7 @@ namespace Base
 	public:
 		EventHandler() = default;
 
-		void Init(GLFWwindow* window);
+		void Init(GLFWwindow* window, int contentWidth, int contentHeight);
 		void Update();
 
 		bool IsKeyDown(int key) const;
@@ -36,6 +36,8 @@ namespace Base
 		static constexpr int kMouseButtonCount = 8;
 
 		GLFWwindow* m_Window = nullptr;
+		int m_ContentWidth = 0;
+		int m_ContentHeight = 0;
 
 		std::array<bool, kKeyCount> m_CurrentKeys{};
 		std::array<bool, kKeyCount> m_PreviousKeys{};

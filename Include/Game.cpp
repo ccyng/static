@@ -22,7 +22,7 @@ namespace Base
 			return;
 		}
 
-		events.Init(renderer.GetWindow());
+		events.Init(renderer.GetWindow(), width, height);
 
 		Instance = this;
 
