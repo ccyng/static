@@ -9,6 +9,7 @@
 #include "Render/OpenGL/GLShader.h"
 #include "Render/OpenGL/GLTexture.h"
 
+#include <algorithm>
 #include <cstdint>
 #include <string_view>
 #include <vector>
@@ -24,6 +25,27 @@ namespace Render
 		float b = 0.0f;
 		float a = 1.0f;
 	};
+
+	struct Viewport
+	{
+		int x = 0;
+		int y = 0;
+		int width = 0;
+		int height = 0;
+	};
+
+	inline Viewport FitViewport(int areaWidth, int areaHeight, int contentWidth, int contentHeight)
+	{
+		if (areaWidth <= 0 || areaHeight <= 0 || contentWidth <= 0 || contentHeight <= 0)
+		{
+			return {};
+		}
+
+		float scale = std::min(static_cast<float>(areaWidth) / static_cast<float>(contentWidth), static_cast<float>(areaHeight) / static_cast<float>(contentHeight));
+		int width = static_cast<int>(static_cast<float>(contentWidth) * scale);
+		int height = static_cast<int>(static_cast<float>(contentHeight) * scale);
+		return { (areaWidth - width) / 2, (areaHeight - height) / 2, width, height };
+	}
 
 	class Renderer
 	{
@@ -61,8 +83,6 @@ namespace Render
 		};
 
 		static constexpr uint32_t kMaxQuadsPerBatch = 10000;
-
-		static void FramebufferSizeCallback(GLFWwindow* window, int width, int height);
 
 		void Flush();
 		void PushQuad(float x, float y, float width, float height, float u0, float v0, float u1, float v1, const Color& color, uint32_t textureID, float rotationDegrees);
