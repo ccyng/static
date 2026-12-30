@@ -2,7 +2,7 @@
 
 A CPP game engine of sorts.
 
-## Introduction
+### Introduction
 
 Hello! Welcome to static. A simple game engine that uh was mainly made for learning experience.
 
